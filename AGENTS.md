@@ -1,0 +1,3 @@
+# Repository instructions
+
+Read README.md, ROADMAP.md, docs/planning/SEMP.md, the requirements registry, the architecture decision and the linked issue before editing. Follow the focused branch, tests, evidence, pull request, authorised merge and baseline verification sequence. Keep provider concerns in src/providers.py, browser state in src/ui.js and HTTP handling in server.py. Use public landmarks for live checks. Never commit credentials, actual passenger information or location logs. Retain actual failed and passed evidence. Use the pinned dependency and provider policy checks before changing services. Owner approval governs external deployment, licensing, protected settings and irreversible changes. Hand off the verified revision, limitations and next bounded task.

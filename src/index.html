@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wayline · Directions</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="/style.css">
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script defer src="/ui.js"></script>
+</head>
+<body>
+<header><a href="/" class="brand"><span aria-hidden="true">↗</span> Wayline</a><span>Directions</span></header>
+<main>
+<section class="panel" aria-labelledby="title">
+  <h1 id="title">Plan a journey</h1>
+  <form id="journey">
+    <fieldset><legend>Travel mode</legend><div class="modes">
+      <label><input type="radio" name="mode" value="car"><span>Drive</span></label>
+      <label><input type="radio" name="mode" value="transit"><span>Transit</span></label>
+      <label><input type="radio" name="mode" value="walk"><span>Walk</span></label>
+      <label><input type="radio" name="mode" value="wheelchair" checked><span>♿ Wheelchair</span></label>
+    </div></fieldset>
+    <div class="places">
+      <label for="start">Starting point</label><input id="start" placeholder="Name, address or coordinates" required maxlength="160" autocomplete="off">
+      <div id="start-hits" class="hits"></div>
+      <label for="end">Destination</label><input id="end" placeholder="Name, address or coordinates" required maxlength="160" autocomplete="off">
+      <div id="end-hits" class="hits"></div>
+    </div>
+    <div class="actions"><button class="primary">Get directions</button><button id="swap" type="button" aria-label="Swap start and destination">⇅ Swap</button></div>
+  </form>
+  <button id="example" type="button" class="link">Try Trafalgar Square → Covent Garden</button>
+  <p id="status" role="status" aria-live="polite"></p>
+  <section id="result" aria-label="Route details" hidden><h2 id="summary"></h2><p id="timing"></p><ol id="steps"></ol></section>
+  <p id="access">Wheelchair routes use mapped access information. Check kerbs, surfaces, slopes and temporary closures before relying on a route.</p>
+  <footer><a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · <a href="https://transitous.org/sources/">Transit data</a> · <a href="https://github.com/tavishilamba/wheelchair/issues">Feedback</a></footer>
+</section>
+<section class="map-shell" aria-label="Journey map"><div id="map"></div><div class="map-label" id="map-label">London, United Kingdom</div></section>
+</main>
+</body>
+</html>

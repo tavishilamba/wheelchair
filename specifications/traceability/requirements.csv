@@ -1,0 +1,7 @@
+id,priority,reason,acceptance,dependency,issue,implementation,verification,status
+MAP-01,must,Choose where to travel,Start and destination can be resolved and swapped,Nominatim,4,src/ui.js and src/providers.py,Live place smoke and UI review,prototype
+MODE-01,must,Compare travel modes,Four modes return geometry and directions in London,Valhalla and Transitous,4,src/providers.py,Automated adapter checks and live smoke,verified prototype
+SAFE-01,must,Use mapped wheelchair attributes,Only wheelchair mode requests wheelchair costing,MODE-01,4,src/providers.py,Distinct-costing unit test and live request,verified prototype
+A11Y-01,must,Operate without a mouse,Complete route flow keyboard-only with usable announcements,MAP-01,4,src/index.html and src/ui.js,Manual assistive technology walkthrough,pending
+SEC-01,must,Limit exposure and malformed requests,Reject foreign origin and invalid inputs with no logging,Loopback Python server,4,server.py,Local HTTP and input tests,verified prototype
+OPS-01,should,Recover from unavailable routing,Show provider error and permit retry,Provider availability,4,server.py and src/ui.js,Failure smoke and operation review,prototype
